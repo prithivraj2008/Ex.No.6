@@ -70,12 +70,7 @@ flowchart TD
 <img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/14ce5c5f-31df-4fb2-9d0d-75f0b17b1c63" />
 
 
-- **Input layer:** reads three numeric values from the command line or receives JSON through the API.
-- **Validation layer:** rejects invalid, non-finite, zero, and negative values.
-- **Calculation layer:** calculates stress and factor of safety.
-- **Decision layer:** applies the illustrative 1.5 threshold.
-- **Output layer:** displays the result or returns a JSON response.
-
+-
 ### Data flow
 
 ```text
