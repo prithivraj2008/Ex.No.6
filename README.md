@@ -1,5 +1,3 @@
-# Ex.No.6 — AI-Assisted Programming and Debugging
-
 
 
 ## 1. Aim
@@ -54,23 +52,21 @@ This is a simplified educational calculator, not a structural design, certificat
 9. Explain why AI-generated code must be reviewed, compiled, and tested by the learner.
 
 ## 5. System design and workflow
+<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/5e5a4355-12fc-49d3-ab55-3d3ac146c3c9" />
 
-```mermaid
-flowchart TD
-    A[User inputs force, area, allowable stress] --> B[Validate all inputs]
-    B -->|Invalid| C[Display validation error]
-    B -->|Valid| D[Calculate axial stress]
-    D --> E[Calculate factor of safety]
-    E --> F{Factor of safety >= 1.5?}
-    F -->|Yes| G[Display SAFE]
-    F -->|No| H[Display REVIEW]
-```
+
+
 
 ### Program architecture
-<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/14ce5c5f-31df-4fb2-9d0d-75f0b17b1c63" />
+<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/a5001dfa-b477-4550-8526-ede2a3ec05dd" />
 
 
--
+- **Input layer:** reads three numeric values from the command line or receives JSON through the API.
+- **Validation layer:** rejects invalid, non-finite, zero, and negative values.
+- **Calculation layer:** calculates stress and factor of safety.
+- **Decision layer:** applies the illustrative 1.5 threshold.
+- **Output layer:** displays the result or returns a JSON response.
+
 ### Data flow
 
 ```text
@@ -657,7 +653,30 @@ The repository includes a workflow at `.github/workflows/validate.yml`. It is co
 
 Open the repository's **Actions** tab and inspect the latest **Validate Ex.No.6** run. A green check mark is the evidence that the corresponding job completed successfully. The workflow configuration itself is not proof of a successful run.
 
+## 17. Repository file structure
 
+```text
+Ex.No.6/
+├── README.md
+├── python/
+│   ├── stress_analyzer.py
+│   └── api_server.py
+├── c/
+│   └── stress_analyzer.c
+├── java/
+│   └── StressAnalyzer.java
+├── tests/
+│   └── test_stress_analyzer.py
+├── docs/
+│   ├── prompt_chain.md
+│   ├── debugging_and_optimisation.md
+│   ├── api_guide.md
+│   ├── test_report.md
+│   └── code_quality_comparison.md
+└── .github/
+    └── workflows/
+        └── validate.yml
+```
 
 The README above contains the complete assignment explanation, prompts, source-code listings, API example, debugging review, optimisation decisions, complexity analysis, test plan, and code-quality comparison. The separate source files remain in the repository so that the programs can be compiled and executed; the supporting documentation files are retained as supplementary copies.
 
@@ -666,3 +685,4 @@ The README above contains the complete assignment explanation, prompts, source-c
 The AI-assisted programming and debugging exercise is documented with a common engineering-computing problem implemented in Python, C, and Java. The README includes the prompt chain, source code, Python REST API, debugging and optimisation review, complexity analysis, unit and integration test plan, and a transparent manual-versus-AI-assisted code quality comparison.
 
 **Learning outcome:** AI can support programming, debugging, testing, and documentation, but the developer remains responsible for understanding, verifying, and safely using the generated code.
+
